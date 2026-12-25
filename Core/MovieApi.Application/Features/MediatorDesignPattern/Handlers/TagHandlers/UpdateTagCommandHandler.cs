@@ -1,3 +1,4 @@
+using MovieApi.Application.Exceptions;
 using MediatR;
 using MovieApi.Application.Features.MediatorDesignPattern.Commands.TagCommands;
 using MovieApi.Persistance.Context;
@@ -15,7 +16,8 @@ public class UpdateTagCommandHandler: IRequestHandler<UpdateTagCommand>
 
     public async Task Handle(UpdateTagCommand request, CancellationToken cancellationToken)
     {
-        var values = await _context.Tags.FindAsync(request.TagId);
+        var values = await _context.Tags.FindAsync(request.TagId)
+            ?? throw new NotFoundException($"Tag {request.TagId} was not found.");
         values.Title = request.Title;
         await _context.SaveChangesAsync();
     }

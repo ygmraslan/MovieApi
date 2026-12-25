@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+using MovieApi.Application.Exceptions;
 using MovieApi.Application.Features.CQRSDesignPattern.Commands.MovieCommands;
 using MovieApi.Persistance.Context;
 
@@ -12,9 +14,13 @@ public class UpdateMovieCommandHandler
         _context = context;
     }
 
-    public async Task Handler(UpdateMovieCommand command)
+    public async Task Handle(UpdateMovieCommand command)
     {
-        var value = await _context.Movies.FindAsync(command.MovieId);
+        var value = await _context.Movies
+            .Include(x => x.Tags)
+            .Include(x => x.Casts)
+            .FirstOrDefaultAsync(x => x.MovieId == command.MovieId)
+            ?? throw new NotFoundException($"Movie {command.MovieId} was not found.");
         value.CoverImageUrl = command.CoverImageUrl;
         value.Title = command.Title;
         value.Description = command.Description;
@@ -23,6 +29,8 @@ public class UpdateMovieCommandHandler
         value.Duration = command.Duration;
         value.Rating = command.Rating;
         value.Status = command.Status;
+        await MovieRelations.SetAsync(_context, value, command.CategoryId, command.TagIds, command.CastIds);
+
        await _context.SaveChangesAsync();
     }
 }

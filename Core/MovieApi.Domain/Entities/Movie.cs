@@ -11,4 +11,10 @@ public class Movie
     public DateTime ReleaseDate { get; set; }
     public string CreatedYear {get; set;}
     public bool Status { get; set; }
+
+    public int? CategoryId { get; set; }
+    public Category? Category { get; set; }
+    public List<Tag> Tags { get; set; } = [];
+    public List<Cast> Casts { get; set; } = [];
+    public List<Review> Reviews { get; set; } = [];
 }

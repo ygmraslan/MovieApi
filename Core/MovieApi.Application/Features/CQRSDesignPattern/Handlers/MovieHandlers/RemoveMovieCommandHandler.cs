@@ -1,3 +1,4 @@
+using MovieApi.Application.Exceptions;
 using MovieApi.Application.Features.CQRSDesignPattern.Commands.MovieCommands;
 using MovieApi.Persistance.Context;
 
@@ -14,7 +15,8 @@ public class RemoveMovieCommandHandler
 
     public async Task Handle(RemoveMovieCommand command)
     {
-        var value = await _context.Movies.FindAsync(command.MovieId);
+        var value = await _context.Movies.FindAsync(command.MovieId)
+            ?? throw new NotFoundException($"Movie {command.MovieId} was not found.");
         _context.Movies.Remove(value);
         await _context.SaveChangesAsync();
     }

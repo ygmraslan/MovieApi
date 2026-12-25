@@ -13,14 +13,16 @@ public class MoviesController: ControllerBase
     private readonly CreateMovieCommandHandler _createMovieCommandHandler;
     private readonly UpdateMovieCommandHandler _updateMovieCommandHandler;
     private readonly RemoveMovieCommandHandler _removeMovieCommandHandler;
+    private readonly SearchMovieQueryHandler _searchMovieQueryHandler;
 
-    public MoviesController(GetMovieByIdQueryHandler getMovieByIdQueryHandler, GetMovieQueryHandler getMovieQueryHandler, CreateMovieCommandHandler createMovieCommandHandler, UpdateMovieCommandHandler updateMovieCommandHandler, RemoveMovieCommandHandler removeMovieCommandHandler)
+    public MoviesController(GetMovieByIdQueryHandler getMovieByIdQueryHandler, GetMovieQueryHandler getMovieQueryHandler, CreateMovieCommandHandler createMovieCommandHandler, UpdateMovieCommandHandler updateMovieCommandHandler, RemoveMovieCommandHandler removeMovieCommandHandler, SearchMovieQueryHandler searchMovieQueryHandler)
     {
         _getMovieByIdQueryHandler = getMovieByIdQueryHandler;
         _getMovieQueryHandler = getMovieQueryHandler;
         _createMovieCommandHandler = createMovieCommandHandler;
         _updateMovieCommandHandler = updateMovieCommandHandler;
         _removeMovieCommandHandler = removeMovieCommandHandler;
+        _searchMovieQueryHandler = searchMovieQueryHandler;
     }
 
     [HttpGet]
@@ -51,10 +53,17 @@ public class MoviesController: ControllerBase
         return Ok(value);
     }
 
+    [HttpGet("SearchMovie")]
+    public async Task<IActionResult> SearchMovie([FromQuery] SearchMovieQuery query)
+    {
+        var value = await _searchMovieQueryHandler.Handle(query);
+        return Ok(value);
+    }
+
     [HttpPut]
     public async Task<IActionResult> UpdateMovie(UpdateMovieCommand command)
     {
-        await _updateMovieCommandHandler.Handler(command);
+        await _updateMovieCommandHandler.Handle(command);
         return Ok("Movie has been updated successfully!");
     }
 }

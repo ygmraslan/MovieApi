@@ -1,6 +1,20 @@
-@MovieApi.WebApi_HostAddress = http://localhost:5057
+@host = http://localhost:5057
 
-GET {{MovieApi.WebApi_HostAddress}}/weatherforecast/
-Accept: application/json
+### Search published movies
+GET {{host}}/api/Movies/SearchMovie?title=orbit&minRating=7&page=1&pageSize=10
 
-###
+### Movie with category, tags, cast and review summary
+GET {{host}}/api/Movies/GetMovie?id=1
+
+### Add a review
+POST {{host}}/api/Reviews
+Content-Type: application/json
+
+{
+  "movieId": 1,
+  "reviewComment": "Worth watching twice.",
+  "userRating": 9
+}
+
+### Approved reviews of a movie
+GET {{host}}/api/Reviews/GetReviewsByMovie?movieId=1

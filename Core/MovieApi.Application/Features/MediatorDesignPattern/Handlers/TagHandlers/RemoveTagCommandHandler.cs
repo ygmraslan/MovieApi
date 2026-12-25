@@ -1,3 +1,4 @@
+using MovieApi.Application.Exceptions;
 using MediatR;
 using MovieApi.Application.Features.MediatorDesignPattern.Commands.TagCommands;
 using MovieApi.Persistance.Context;
@@ -14,7 +15,8 @@ public class RemoveTagCommandHandler:IRequestHandler<RemoveTagCommand>
     
     public async Task Handle(RemoveTagCommand request, CancellationToken cancellationToken)
     {
-        var values = await _context.Tags.FindAsync(request.TagId);
+        var values = await _context.Tags.FindAsync(request.TagId)
+            ?? throw new NotFoundException($"Tag {request.TagId} was not found.");
         _context.Tags.Remove(values);
         await _context.SaveChangesAsync();
     }

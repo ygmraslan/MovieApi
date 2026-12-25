@@ -1,3 +1,4 @@
+using MovieApi.Application.Exceptions;
 using MediatR;
 using MovieApi.Application.Features.MediatorDesignPattern.Queries.TagQueries;
 using MovieApi.Application.Features.MediatorDesignPattern.Results.TagResults;
@@ -16,9 +17,11 @@ public class GetTagByIdQueryHandler:IRequestHandler<GetTagByIdQuery,GetTagByIdQu
 
     public async Task<GetTagByIdQueryResult> Handle(GetTagByIdQuery request, CancellationToken cancellationToken)
     {
-        var values = await _context.Tags.FindAsync(request.TagId);
+        var values = await _context.Tags.FindAsync(request.TagId)
+            ?? throw new NotFoundException($"Tag {request.TagId} was not found.");
         return new GetTagByIdQueryResult
         {
+            TagId = values.TagId,
             Title = values.Title
         };
         

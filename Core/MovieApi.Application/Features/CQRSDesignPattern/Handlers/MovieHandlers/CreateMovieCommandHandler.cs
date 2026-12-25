@@ -14,7 +14,7 @@ public class CreateMovieCommandHandler
     }
     public async Task Handle(CreateMovieCommand command)
     {
-        _context.Movies.Add(new Movie
+        var movie = new Movie
         {
             CoverImageUrl = command.CoverImageUrl,
             CreatedYear = command.CreatedYear,
@@ -24,7 +24,10 @@ public class CreateMovieCommandHandler
             Rating = command.Rating,
             ReleaseDate = command.ReleaseDate,
             Status = command.Status,
-        });
+        };
+        await MovieRelations.SetAsync(_context, movie, command.CategoryId, command.TagIds, command.CastIds);
+
+        _context.Movies.Add(movie);
         await _context.SaveChangesAsync();
     }
 }

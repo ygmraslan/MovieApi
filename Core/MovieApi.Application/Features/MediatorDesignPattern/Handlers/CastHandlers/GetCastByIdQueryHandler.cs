@@ -1,3 +1,4 @@
+using MovieApi.Application.Exceptions;
 using MediatR;
 using MovieApi.Application.Features.MediatorDesignPattern.Queries.CastQueries;
 using MovieApi.Application.Features.MediatorDesignPattern.Results.CastResults;
@@ -16,7 +17,8 @@ public class GetCastByIdQueryHandler:IRequestHandler<GetCastByIdQuery,GetCastByI
 
     public async Task<GetCastByIdQueryResult> Handle(GetCastByIdQuery request, CancellationToken cancellationToken)
     {
-        var values = await _context.Casts.FindAsync(request.CastId);
+        var values = await _context.Casts.FindAsync(request.CastId)
+            ?? throw new NotFoundException($"Cast {request.CastId} was not found.");
         return new GetCastByIdQueryResult
         {
             CastId = values.CastId,

@@ -1,3 +1,4 @@
+using MovieApi.Application.Exceptions;
 using MovieApi.Application.Features.CQRSDesignPattern.Commands.CategoryCommands;
 using MovieApi.Persistance.Context;
 
@@ -15,7 +16,8 @@ public class UpdateCategoryCommandHandler
 
     public async Task Handle(UpdateCategoryCommand command)
     {
-        var value = await _context.Categories.FindAsync(command.CategoryId);
+        var value = await _context.Categories.FindAsync(command.CategoryId)
+            ?? throw new NotFoundException($"Category {command.CategoryId} was not found.");
         value.CategoryName = command.CategoryName;
         await _context.SaveChangesAsync();
     }

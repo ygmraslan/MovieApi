@@ -15,8 +15,7 @@ public class GetMovieQueryHandler
 
     public async Task<List<GetMovieQueryResult>> Handle()
     {
-        var values = await _context.Movies.ToListAsync();
-        return values.Select(x => new GetMovieQueryResult
+        return await _context.Movies.Select(x => new GetMovieQueryResult
         {
             MovieId = x.MovieId,
             Title = x.Title,
@@ -27,6 +26,8 @@ public class GetMovieQueryHandler
             CreatedYear = x.CreatedYear,
             Duration = x.Duration,
             Status = x.Status,
-        }).ToList();
+            CategoryId = x.CategoryId,
+            CategoryName = x.Category != null ? x.Category.CategoryName : null
+        }).ToListAsync();
     }
 }

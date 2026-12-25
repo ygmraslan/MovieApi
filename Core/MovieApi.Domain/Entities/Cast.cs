@@ -9,4 +9,6 @@ public class Cast
     public string ImageUrl { get; set; }
     public string? Overview { get; set; }
     public string? Biography { get; set; }
+
+    public List<Movie> Movies { get; set; } = [];
 }

@@ -7,4 +7,7 @@ public class Review
     public int UserRating { get; set; }
     public DateTime ReviewDate { get; set; }
     public bool Status {get; set;}
+
+    public int MovieId { get; set; }
+    public Movie Movie { get; set; }
 }
